@@ -6,3 +6,5 @@ python-dotenv==1.2.4
 apscheduler==3.11.3
 streamlit==1.67.0
 pytest==9.2.0
+fastapi==0.165.0
+uvicorn==0.54.0
