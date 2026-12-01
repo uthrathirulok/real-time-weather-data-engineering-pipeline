@@ -310,6 +310,14 @@ Create a `.env` file in the project root and configure the database credentials 
 
 Never commit `.env` files or credentials to GitHub.
 
+For local Docker development, keep using the `DB_HOST`, `DB_PORT`, `DB_NAME`,
+`DB_USER`, and `DB_PASSWORD` settings shown in `.env.example`. For a hosted
+PostgreSQL provider such as Neon, set `DATABASE_URL` to the provider's
+PostgreSQL connection URL in the deployment environment or secret manager.
+When `DATABASE_URL` is set, the application uses it instead of the individual
+`DB_*` settings; otherwise, the existing local configuration is used. Keep
+provider credentials out of committed files.
+
 ### 4. Start Docker Services
 
 Start the PostgreSQL database and supporting services:

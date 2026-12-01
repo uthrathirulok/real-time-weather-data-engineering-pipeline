@@ -9,6 +9,7 @@ from src import database
 def set_valid_database_settings(monkeypatch):
     """Set valid database configuration for testing."""
 
+    monkeypatch.setattr(database, "DATABASE_URL", "")
     monkeypatch.setattr(database, "DB_HOST", "localhost")
     monkeypatch.setattr(database, "DB_PORT", "5432")
     monkeypatch.setattr(database, "DB_NAME", "weather_pipeline")
@@ -68,6 +69,36 @@ def test_database_engine_is_created_successfully(monkeypatch):
         engine_options = mock_create_engine.call_args.kwargs
 
         assert engine_options["pool_pre_ping"] is True
+
+
+def test_database_url_is_preferred_and_uses_psycopg(monkeypatch):
+    set_valid_database_settings(monkeypatch)
+    monkeypatch.setattr(
+        database,
+        "DATABASE_URL",
+        "postgresql://cloud_user:test_password@db.example.com/weather"
+        "?sslmode=require"
+    )
+
+    with patch("src.database.create_engine") as mock_create_engine:
+        database.get_database_engine()
+
+    database_url = mock_create_engine.call_args.args[0]
+    assert database_url.drivername == "postgresql+psycopg"
+    assert database_url.host == "db.example.com"
+    assert database_url.query["sslmode"] == "require"
+
+
+def test_non_postgresql_database_url_raises_error(monkeypatch):
+    set_valid_database_settings(monkeypatch)
+    monkeypatch.setattr(
+        database,
+        "DATABASE_URL",
+        "mysql://user:password@db.example.com/weather"
+    )
+
+    with pytest.raises(ValueError, match="DATABASE_URL must use PostgreSQL"):
+        database.get_database_engine()
 
 
 def test_database_connection_succeeds():

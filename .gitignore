@@ -40,3 +40,4 @@ frontend/dist/
 frontend/.vite/
 frontend/coverage/
 *.tsbuildinfo
+env.txt
