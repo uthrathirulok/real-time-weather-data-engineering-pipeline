@@ -1,241 +1,132 @@
-# Real-Time Weather Data Engineering & Quality Monitoring Pipeline
+# WeatherPulse — Real-Time Weather Data Engineering & Quality Monitoring Pipeline
 
-A production-style data engineering project that collects real-time weather data from multiple cities, processes and validates records, stores them in PostgreSQL, and monitors pipeline execution, reliability, anomalies, and data quality through a modern web dashboard.
+A cloud-deployed data engineering pipeline that collects real-time weather data, validates and transforms records, stores them in PostgreSQL, and provides interactive dashboards for pipeline monitoring, analytics, and data quality.
 
-The project combines a Python ETL pipeline with a FastAPI backend and a React + TypeScript frontend called **WeatherPulse**.
+## Live Demo
 
----
+- **Dashboard:** https://real-time-weather-data-engineering-pipeline.uthrathirulok.workers.dev
+- **Backend API:** https://real-time-weather-data-engineering.onrender.com
+- **API Documentation:** https://real-time-weather-data-engineering.onrender.com/docs
 
-## Project Overview
+## Overview
 
-WeatherPulse is an end-to-end data engineering and monitoring system designed to demonstrate automated data ingestion, data quality validation, database management, pipeline observability, and dashboard development.
+WeatherPulse is an end-to-end data engineering project designed to automate weather data ingestion and monitor data reliability.
 
-Weather data is collected from the Open-Meteo API, processed through a Python ETL pipeline, validated against quality rules, and stored in PostgreSQL. The system tracks pipeline executions and exposes operational metrics through a REST API and an interactive dashboard.
+The pipeline retrieves weather data from the Open-Meteo API for multiple Indian cities, processes and validates the data, loads records into PostgreSQL, and tracks pipeline performance and data quality.
 
-### Key Features
-
-- Real-time weather data ingestion from Open-Meteo
-- Automated multi-city data collection
-- ETL pipeline built with Python
-- Data transformation, validation, and duplicate detection
-- Rejected-record tracking with rejection reasons
-- PostgreSQL database storage
-- Scheduled pipeline execution
-- Pipeline run history and monitoring
-- Failure logging, alerts, and anomaly detection
-- Data quality metrics and analytics
-- FastAPI REST backend
-- React + TypeScript dashboard
-- Interactive charts and analytics using Recharts
-- Docker-based database and service management
-- Database backup and recovery validation
-- Automated unit testing with pytest
-
----
-
-## Technology Stack
-
-| Category | Technologies |
-|---|---|
-| Programming | Python 3.11 |
-| Data Processing | Pandas |
-| API Integration | Requests, Open-Meteo API |
-| Backend | FastAPI, Uvicorn |
-| Frontend | React 19, TypeScript |
-| Frontend Tooling | Vite |
-| HTTP Client | Axios |
-| Visualization | Recharts |
-| Icons | Lucide React |
-| Database | PostgreSQL 16 |
-| Database Integration | SQLAlchemy, Psycopg |
-| Scheduling | APScheduler |
-| Monitoring & Logging | Python logging, custom monitoring, anomaly detection |
-| Testing | Pytest |
-| Containers | Docker, Docker Compose |
-| Code Quality | ESLint, Prettier |
-| Version Control | Git, GitHub |
-
----
+A modern React dashboard provides insights into weather conditions, pipeline executions, data quality metrics, and historical analytics.
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    A[Open-Meteo Weather API] --> B[Python Data Extraction]
-    B --> C[Transformation and Validation]
-    C --> D{Data Quality Check}
-    D -->|Valid Records| E[PostgreSQL]
-    D -->|Rejected Records| F[Rejected Records Table]
-    E --> G[FastAPI REST API]
-    E --> H[Pipeline Monitoring]
-    H --> I[Run History and Anomaly Detection]
-    G --> J[WeatherPulse React Dashboard]
-    I --> J
-    K[APScheduler] --> B
-    E --> L[Database Backup and Recovery]
-```
+Open-Meteo API → Extraction → Transformation & Validation → PostgreSQL → FastAPI → React Dashboard
 
----
+- **Extraction:** Fetch weather data from an external API.
+- **Transformation:** Validate, clean, and deduplicate incoming records.
+- **Loading:** Store valid records in PostgreSQL.
+- **Monitoring:** Track execution status, failures, duration, and data quality.
+- **Analytics:** Analyze historical trends and pipeline performance.
+- **Visualization:** Present insights through a web dashboard.
 
-## Pipeline Workflow
+## Tech Stack
 
-1. **Extraction** – Fetch weather data from Open-Meteo for Chennai, Bengaluru, Mumbai, Delhi, and Hyderabad.
-2. **Transformation** – Normalize, clean, and prepare extracted data.
-3. **Validation** – Apply data quality rules to identify valid and invalid records.
-4. **Duplicate Detection** – Prevent duplicate records based on city and observation timestamp.
-5. **Loading** – Insert validated records into PostgreSQL.
-6. **Rejection Handling** – Store invalid records separately with rejection reasons.
-7. **Monitoring** – Record execution status, duration, quality metrics, and pipeline errors.
-8. **Anomaly Detection** – Monitor pipeline performance and data quality against configured thresholds.
-9. **Visualization** – Display weather information, pipeline statistics, analytics, and quality metrics through WeatherPulse.
-10. **Scheduling** – Execute data collection automatically at configured intervals.
-
----
-
-## WeatherPulse Dashboard
-
-WeatherPulse is the modern web interface built with React and TypeScript, connected to the FastAPI backend.
-
-### Dashboard Modules
-
-| Module | Description |
+| Category | Technologies |
 |---|---|
-| Overview | Pipeline summary, system health, and weather overview |
-| Weather Data | City-level weather records with searchable data |
-| Pipeline Monitor | Execution history, success/failure metrics, duration, and quality |
-| Data Analytics | Weather trends, city comparisons, and interactive charts |
-| Data Quality | Quality metrics, validation results, and rejected-data monitoring |
+| Language | Python 3.11 |
+| Data Processing | Pandas |
+| Backend | FastAPI |
+| Frontend | React, TypeScript, Vite |
+| Database | PostgreSQL |
+| ORM | SQLAlchemy |
+| API Client | Axios |
+| Visualization | Recharts |
+| Scheduling | APScheduler |
+| Containerization | Docker, Docker Compose |
+| Cloud Database | Neon |
+| Backend Hosting | Render |
+| Frontend Hosting | Cloudflare Workers |
+| Testing | Pytest |
+| Version Control | Git, GitHub |
 
-### Frontend Highlights
+## Dashboard Preview
 
-- Modern dark-themed interface
-- Sidebar navigation
-- Responsive dashboard layout
-- Metric cards
-- Interactive charts
-- Weather data tables
-- Pipeline execution history
-- Data quality indicators
-- API-driven data updates
+### Overview
+![WeatherPulse Overview](screenshots/overview.png)
 
----
+### Weather Data
+![Weather Data Dashboard](screenshots/weather-data.png)
 
-## Data Quality & Validation
+### Pipeline Monitor
+![Pipeline Monitoring Dashboard](screenshots/pipeline-monitor.png)
 
-Incoming weather records are checked against validation rules before loading into the database.
+### Data Analytics
+![Weather Analytics Dashboard](screenshots/data-analytics.png)
 
-| Field | Validation |
-|---|---|
-| City | Must be a valid, non-empty value |
-| Latitude | Between -90 and 90 |
-| Longitude | Between -180 and 180 |
-| Observation Time | Must be a valid timestamp |
-| Temperature | Within configured valid range |
-| Relative Humidity | 0–100% |
-| Apparent Temperature | Within configured valid range |
-| Precipitation | Non-negative and within configured limit |
-| Weather Code | Valid numeric weather code |
-| Wind Speed | Non-negative and within configured limit |
+### Data Quality
+![Data Quality Dashboard](screenshots/data-quality.png)
 
-Invalid records are rejected and saved separately along with their validation reason.
+## Features
 
-### Data Quality Score
+- Automated weather data ingestion
+- Multi-city weather monitoring
+- Data validation and deduplication
+- Rejected-record tracking
+- PostgreSQL storage
+- Scheduled pipeline execution
+- Pipeline run monitoring
+- Data quality metrics
+- Anomaly detection and alerting
+- Weather trends and historical analytics
+- REST API built with FastAPI
+- Interactive React dashboard
+- Dockerized infrastructure
+- Cloud deployment
 
-The pipeline calculates a quality score based on the percentage of valid records after duplicate removal.
+## Monitored Cities
 
-`Data Quality Score = (Valid Records / Records After Deduplication) × 100`
+- Chennai
+- Bengaluru
+- Mumbai
+- Delhi
+- Hyderabad
 
----
+## Dashboard Modules
 
-## Database Schema
-
-The project uses PostgreSQL with the following primary tables.
-
-### 1. weather_records
-
-Stores successfully validated weather records.
-
-- Record ID
-- City
-- Latitude and longitude
-- Observation timestamp
-- Temperature
-- Relative humidity
-- Apparent temperature
-- Precipitation
-- Weather code
-- Wind speed
-- Record creation timestamp
-
-A unique constraint on city and observation time helps prevent duplicate records.
-
-### 2. rejected_weather_records
-
-Stores records that fail data quality validation.
-
-- Weather fields
-- Rejection reason
-- Rejection timestamp
-
-### 3. pipeline_runs
-
-Stores pipeline execution information.
-
-- Run ID
-- Start and end timestamps
-- Execution duration
-- Extracted record count
-- Valid record count
-- Rejected record count
-- Inserted record count
-- Data quality score
-- Execution status
-- Error information
-
----
+- **Overview:** Pipeline health and current weather summary.
+- **Weather Data:** City-level weather records and metrics.
+- **Pipeline Monitor:** Execution status, run history, and performance.
+- **Data Analytics:** Historical trends and analytical insights.
+- **Data Quality:** Validation results, rejected records, and quality metrics.
 
 ## API Endpoints
 
-The FastAPI backend provides REST endpoints for health checks, weather records, pipeline execution history, and analytics.
-
 | Endpoint | Description |
 |---|---|
-| `GET /health` | API health status |
-| `GET /health/database` | Database connection health |
-| `GET /api/weather/latest` | Retrieve latest weather records |
-| `GET /api/weather/cities` | Retrieve weather data grouped by city |
-| `GET /api/pipeline/runs` | Retrieve pipeline execution history |
-| `GET /api/analytics/summary` | Retrieve dashboard analytics summary |
+| `/health` | API health status |
+| `/health/database` | Database connectivity |
+| `/api/weather/latest` | Latest weather records |
+| `/api/weather/cities` | City weather data |
+| `/api/pipeline/runs` | Pipeline execution history |
+| `/api/analytics/summary` | Analytics summary |
 
-Interactive API documentation is available through Swagger UI:
+## Data Quality & Monitoring
 
-`http://127.0.0.1:8000/docs`
+The pipeline monitors:
 
----
+- Missing and invalid values
+- Duplicate records
+- Rejected records
+- Pipeline execution status
+- Data quality score
+- Execution duration
+- Record extraction and insertion metrics
+- Anomalies and operational alerts
 
 ## Project Structure
 
 ```text
-real-time-data-engineering-pipeline/
-│
+real-time-weather-data-engineering-pipeline/
 ├── api/
 │   └── main.py
-│
-├── frontend/
-│   ├── src/
-│   │   ├── App.tsx
-│   │   ├── App.css
-│   │   ├── WeatherData.tsx
-│   │   ├── PipelineMonitor.tsx
-│   │   ├── DataAnalytics.tsx
-│   │   ├── DataQuality.tsx
-│   │   └── ...
-│   ├── package.json
-│   └── vite.config.ts
-│
-├── dashboard/
-│   └── app.py
-│
 ├── src/
 │   ├── extract.py
 │   ├── transform.py
@@ -245,122 +136,78 @@ real-time-data-engineering-pipeline/
 │   ├── monitoring.py
 │   ├── scheduler.py
 │   └── anomaly_detection.py
-│
-├── sql/
-│   ├── schema.sql
-│   └── analytics/
-│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── worker.ts
+│   └── wrangler.jsonc
+├── dashboard/
 ├── scripts/
 │   └── backup_database.py
-│
 ├── tests/
-│
-├── screenshots/
-│
-├── main.py
-├── scheduler.py
+├── analytics/
 ├── docker-compose.yml
+├── main.py
 ├── requirements.txt
-├── requirements.in
-├── README.md
-└── .gitignore
+└── README.md
 ```
 
----
+## Running Locally
 
-## Installation & Setup
-
-### Prerequisites
-
-- Python 3.11
-- Node.js 22+
-- npm
-- Docker Desktop
-- Git
-- PostgreSQL tools (if using local PostgreSQL outside Docker)
-
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/uthrathirulok/real-time-weather-data-engineering-pipeline.git
-cd real-time-data-engineering-pipeline
+cd real-time-weather-data-engineering-pipeline
 ```
 
-### 2. Setup Python Environment
+### 2. Create a virtual environment
 
-```powershell
+```bash
 python -m venv .venv311
 ```
 
-Activate the virtual environment:
+Activate it in Windows PowerShell:
 
 ```powershell
 .\.venv311\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+### 3. Install dependencies
 
-```powershell
+```bash
 pip install -r requirements.txt
 ```
 
-### 3. Configure Environment Variables
+### 4. Configure environment variables
 
-Create a `.env` file in the project root and configure the database credentials and application settings required by the project.
+Create a `.env` file and configure your database credentials and required environment settings.
 
-Never commit `.env` files or credentials to GitHub.
+**Never commit secrets or database credentials.**
 
-For local Docker development, keep using the `DB_HOST`, `DB_PORT`, `DB_NAME`,
-`DB_USER`, and `DB_PASSWORD` settings shown in `.env.example`. For a hosted
-PostgreSQL provider such as Neon, set `DATABASE_URL` to the provider's
-PostgreSQL connection URL in the deployment environment or secret manager.
-When `DATABASE_URL` is set, the application uses it instead of the individual
-`DB_*` settings; otherwise, the existing local configuration is used. Keep
-provider credentials out of committed files.
+### 5. Start the infrastructure
 
-### 4. Start Docker Services
-
-Start the PostgreSQL database and supporting services:
-
-```powershell
-docker compose up -d
+```bash
+docker compose up -d db
 ```
 
-Verify the containers:
+### 6. Run the pipeline
 
-```powershell
-docker compose ps
-```
-
-### 5. Run the ETL Pipeline
-
-From the project root, execute:
-
-```powershell
+```bash
 python main.py
 ```
 
-The pipeline will fetch weather data, validate and transform records, load data into PostgreSQL, and record monitoring metrics.
+### 7. Start the backend
 
-### 6. Start the FastAPI Backend
-
-In a separate terminal, from the project root:
-
-```powershell
-.\.venv311\Scripts\python.exe -m uvicorn api.main:app --reload --port 8000
+```bash
+python -m uvicorn api.main:app --reload --port 8000
 ```
 
-Backend URL:
+Backend API documentation:
 
-`http://127.0.0.1:8000`
+http://localhost:8000/docs
 
-Swagger documentation:
-
-`http://127.0.0.1:8000/docs`
-
-### 7. Start the WeatherPulse Frontend
-
-Open another terminal:
+### 8. Start the frontend
 
 ```powershell
 cd frontend
@@ -368,120 +215,21 @@ npm install
 npm run dev
 ```
 
-Open the frontend in your browser:
-
-`http://localhost:5173`
-
----
-
-## Running the Scheduler
-
-The pipeline supports automated execution using APScheduler.
-
-Run the scheduler using:
-
-```powershell
-python scheduler.py
-```
-
-The scheduler executes the pipeline at its configured interval.
-
----
-
-## Testing
-
-The project includes automated tests for core pipeline functionality.
-
-Test modules cover:
-
-- Database operations
-- API extraction and retries
-- Data loading
-- Logging
-- Main pipeline execution
-- Monitoring
-- Scheduling
-- Data transformation and validation
-
-Run tests from the project root:
-
-```powershell
-pytest -v
-```
-
----
-
-## Monitoring & Reliability
-
-The project incorporates several reliability mechanisms:
-
-- API retries for transient failures
-- HTTP error handling
-- Data validation
-- Duplicate prevention
-- Database transaction handling
-- Pipeline execution logging
-- Success and failure monitoring
-- Rejected-record tracking
-- Data quality metrics
-- Anomaly detection thresholds
-- Scheduled execution
-- Backup verification
-- Recovery testing
-
----
-
-## Database Backup & Recovery
-
-The project includes a database backup utility:
-
-```powershell
-.\.venv311\Scripts\python.exe scripts/backup_database.py
-```
-
-Backups use PostgreSQL dump functionality and include validation and checksum verification.
-
-The backup process is designed to support recovery testing and data integrity checks.
-
----
-
-## Screenshots
-
-Screenshots of the WeatherPulse dashboard can be added to the `screenshots/` folder.
-
-Suggested screenshots:
-
-- `screenshots/overview.png`
-- `screenshots/weather_data.png`
-- `screenshots/pipeline_monitor.png`
-- `screenshots/data_analytics.png`
-- `screenshots/data_quality.png`
-
-Example:
-
-```markdown
-![WeatherPulse Overview](screenshots/overview.png)
-```
-
----
-
 ## Future Improvements
 
-- Cloud deployment
-- CI/CD integration
-- Advanced alerting integrations
+- Advanced alerting and notifications
 - Expanded city coverage
-- Historical weather trend forecasting
-- Improved dashboard filtering
-- Role-based authentication
-- Infrastructure monitoring
-
----
+- Improved historical visualizations
+- CI/CD automation
+- More comprehensive API and integration testing
+- Performance optimization for large datasets
 
 ## Author
 
 **Uthra Thirulogasundar**
 
-GitHub: [uthrathirulok](https://github.com/uthrathirulok)
+GitHub: [@uthrathirulok](https://github.com/uthrathirulok)
 
-Project Repository: [Real-Time Weather Data Engineering & Quality Monitoring Pipeline](https://github.com/uthrathirulok/real-time-weather-data-engineering-pipeline)
+---
+
+*Built as a hands-on project to explore data engineering, pipeline reliability, data quality monitoring, analytics, and cloud deployment.*
